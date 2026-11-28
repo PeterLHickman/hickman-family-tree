@@ -140,6 +140,16 @@ When bulk-adding tagged photos, exclude these names and also exclude social-medi
 downloads (`NNNNNNNN_..._n.jpg`) and recent phone files (`IMG_*.JPG`), which often show
 living kids.
 
+**Also (added 28 Nov 2026):**
+- A photo that is in `photos/` but not used on any page is still public: anyone can open it
+  by its URL. Do not keep unused photos of minors in the repository.
+- Crop minors out of family photos rather than relying on a caption.
+- Strip location data before adding a phone photo: re-save it without EXIF (GPS coordinates
+  can reveal where the family lives).
+- Living people: names and relationships; no full birth dates, no places and dates of
+  marriages for living relatives other than the owner's own household.
+- Removing a file does not remove it from git history or from search-engine caches.
+
 ## 7. The workflow for ANY change
 
 1. Edit `index.html` (and copy any new images into `photos/`).
@@ -165,7 +175,8 @@ Standard: `git add -A` then commit then push to `main`.
 
 **WARNING — `git add -A` can stage stray deletions.** If a file went missing from
 `photos/` for any reason, `git add -A` will commit its deletion. This already deleted a
-still-referenced photo once (`seventh_heaven_family_2022.jpg`). **After staging, always:**
+still-referenced photo once (`seventh_heaven_family_2022.jpg`). (That photo was later
+removed on purpose, 28 Nov 2026, under §6.) **After staging, always:**
 ```bash
 git status --short        # look for unexpected "D " (deleted) lines
 ```
